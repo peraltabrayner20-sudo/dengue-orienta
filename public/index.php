@@ -129,7 +129,7 @@ View::cabecera('Evaluación');
         </div>
         <?php if (isset($errores['dias_fiebre'])): ?><p class="error" role="alert"><?= View::e($errores['dias_fiebre']) ?></p><?php endif; ?>
       </fieldset>
-      <?php preguntaSiNo('riesgo', '¿Está embarazada, es bebé menor de un año, tiene 65 años o más o una enfermedad crónica?', $valores, $errores); ?>
+      <?php preguntaSiNo('riesgo', '¿Está embarazada, es menor de 5 años, tiene 65 años o más o una enfermedad crónica?', $valores, $errores); ?>
       <div class="nav"><button type="button" class="boton" data-accion="siguiente" hidden>Siguiente</button></div>
     </div>
 

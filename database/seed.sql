@@ -6,7 +6,7 @@ INSERT INTO version_reglas (id_version_reglas, fecha_vigencia, fuente, activa) V
 INSERT INTO clase_clasificacion (id_clase, nombre, recomendacion, mensaje_riesgo, nivel_urgencia, severidad) VALUES
  (1, 'Dengue sin signos de alarma',
      'Hidratación, reposo y vigilancia; vuelva a consultar si aparece alguna señal.',
-     'Como hay una condición de riesgo, solicite valoración médica en las próximas 24 horas.',
+     'Como hay una condición de riesgo, consulte con un profesional de la salud para que valore su caso aunque no tenga señales de alarma.',
      'Vigilancia', 1),
  (2, 'Dengue con signos de alarma',
      'Acuda hoy a un centro de salud.', NULL, 'El mismo día', 2),

@@ -2,7 +2,7 @@
 // Uso:  php tools/generar_universo.php
 // Genera docs/universo_256.csv: las 2^8 = 256 combinaciones de A1..A4, G1..G3 y R.
 // Las columnas clase_inv1 y clase_inv2 deben llenarlas DOS integrantes de forma INDEPENDIENTE,
-// aplicando el protocolo del INS (2022) a cada fila. Luego se concilian en clase_esperada.
+// aplicando el protocolo del INS (2024) a cada fila. Luego se concilian en clase_esperada.
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 

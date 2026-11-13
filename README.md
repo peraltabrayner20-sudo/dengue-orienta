@@ -1,11 +1,11 @@
 # Orientación temprana de casos febriles compatibles con dengue (Valledupar)
 
 Prototipo web del proyecto de grado (Ingeniería de Sistemas, UNAD). Recibe respuestas a preguntas
-cerradas sobre síntomas, aplica reglas parametrizadas derivadas del protocolo del INS (2022) y entrega una
+cerradas sobre síntomas, aplica reglas parametrizadas derivadas del protocolo del INS (2024) y entrega una
 clasificación (sin signos de alarma / con signos de alarma / dengue grave), las señales que la activaron y una
 recomendación informativa. **No diagnostica ni sustituye la valoración médica.**
 
-Metodología: CDIO + Scrum · Nivel de madurez objetivo: TRL 5 (validación funcional y de usabilidad).
+Metodología: CDIO + Scrum · Nivel de madurez objetivo: TRL 5 (validación en entorno relevante simulado).
 
 ## Tecnologías
 HTML5, CSS3 y JavaScript (cliente) · PHP 8 con PDO (lógica y acceso a datos) · MySQL/MariaDB ·
@@ -50,8 +50,6 @@ php -S 127.0.0.1:8080 -t public
 Las pruebas automáticas y el procedimiento completo de validación están en **docs/GUIA_PRUEBAS.md**.
 Pruebas unitarias: `composer install` y luego `vendor\bin\phpunit` (Windows: `C:\xampp\php\php.exe vendor\bin\phpunit`).
 
-## Pendientes de verificar contra el protocolo (Sprint 1)
-- La columna `fuente_normativa` y `apartado_normativo` indican "[verificar numeral]": complete el numeral
-  exacto del protocolo del INS (2022) / OPS (2022) en la matriz de trazabilidad.
-- Los textos de cuidados en casa y señales de retorno (`public/resultado.php`) deben contrastarse con OPS (2016, 2022) e INS (2022).
-- Las recomendaciones del prototipo son informativas; no incluyen dosis de medicamentos.
+## Fuentes normativas
+Reglas derivadas del protocolo de vigilancia en salud pública del dengue del INS (versión 7, 2024) y de las recomendaciones
+de la OPS (2022). Las recomendaciones del prototipo son informativas; no incluyen dosis de medicamentos.

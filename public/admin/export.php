@@ -10,7 +10,7 @@ $pdo  = Db::pdo();
 $tipo = $_GET['tipo'] ?? '';
 
 if ($tipo === 'evaluaciones') {
-    $sql = "SELECT e.id_evaluacion, e.fecha_hora, e.dias_fiebre, e.condicion_riesgo AS R,
+    $sql = "SELECT e.id_evaluacion, e.fecha_hora, e.dias_fiebre, e.grupo_edad, e.embarazo, e.condiciones_cronicas, e.departamento, e.municipio, e.zona, e.agua_estancada, e.origen, e.condicion_riesgo AS R,
               MAX(CASE WHEN s.codigo='A1' THEN es.presente END) AS A1, MAX(CASE WHEN s.codigo='A2' THEN es.presente END) AS A2,
               MAX(CASE WHEN s.codigo='A3' THEN es.presente END) AS A3, MAX(CASE WHEN s.codigo='A4' THEN es.presente END) AS A4,
               MAX(CASE WHEN s.codigo='G1' THEN es.presente END) AS G1, MAX(CASE WHEN s.codigo='G2' THEN es.presente END) AS G2,

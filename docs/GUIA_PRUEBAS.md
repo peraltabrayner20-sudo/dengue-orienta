@@ -5,7 +5,7 @@ proyecto. En Windows con XAMPP reemplace `php` por `C:\xampp\php\php.exe` y use 
 
 | # | Paso | Comando | Evidencia |
 |---|------|---------|-----------|
-| 1 | Instalar la base de datos y crear el administrador | `php tools/instalar_bd.php` · `php tools/crear_admin.php admin` | Captura de las tablas en phpMyAdmin |
+| 1 | Instalar la base de datos (o `database/migracion_v2.sql` si ya tenía la versión 1) y crear el administrador | `php tools/instalar_bd.php` · `php tools/crear_admin.php admin` | Captura de las tablas en phpMyAdmin |
 | 2 | Generar el universo de 256 escenarios | `php tools/generar_universo.php` | `docs/universo_256.csv` |
 | 3 | **Asignación independiente de la clase esperada**: dos integrantes llenan, cada uno por su cuenta, `clase_inv1` y `clase_inv2` aplicando el protocolo del INS (2022) (valores `sin`, `alarma`, `grave`) | (trabajo manual en Excel) | Archivo con ambas columnas |
 | 4 | Índice kappa (meta ≥ 0,80) y lista de discrepancias | `php tools/kappa.php` | Salida del comando |

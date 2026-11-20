@@ -1,5 +1,5 @@
 -- Esquema del prototipo (MariaDB/MySQL). Basado en la Figura 3 (modelo entidad-relación) de la Fase 3.
--- Extensiones respecto a la figura: regla.prioridad, clase_clasificacion.severidad,
+-- Extensiones respecto a la figura: evaluacion.(grupo_edad, embarazo, condiciones_cronicas, departamento, municipio, zona, agua_estancada, origen), regla.prioridad, clase_clasificacion.severidad,
 -- ejecucion_prueba.lote/tipo_ejecucion/detalle y usuario_admin (RF-12).
 CREATE DATABASE IF NOT EXISTS dengue_orienta CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE dengue_orienta;
@@ -50,15 +50,28 @@ CREATE TABLE regla (
   FOREIGN KEY (id_clase_resultado) REFERENCES clase_clasificacion(id_clase)
 ) ENGINE=InnoDB;
 
--- Registro anonimizado (Ley 1581/2012): sin nombre, documento, contacto ni IP. RF-10.
+-- Registro anonimizado (Ley 1581/2012): sin nombre, documento, dirección, contacto ni IP. RF-10.
+-- Se guardan el grupo de edad (no la edad exacta), departamento y municipio (no barrio ni dirección),
+-- zona y entorno. condicion_riesgo (R) se deriva de edad, embarazo y enfermedades crónicas.
+-- Las columnas nuevas admiten NULL para no invalidar evaluaciones registradas con la versión 1 del formulario.
 CREATE TABLE evaluacion (
   id_evaluacion       CHAR(36) PRIMARY KEY,
   fecha_hora          DATETIME NOT NULL,
   dias_fiebre         ENUM('1-2','3-7','8+') NOT NULL,
+  grupo_edad          ENUM('0-4','5-14','15-64','65+') NULL,
+  embarazo            ENUM('si','no','na') NULL,
+  condiciones_cronicas SET('diabetes','corazon','rinon','defensas','otra') NULL,
   condicion_riesgo    TINYINT(1) NOT NULL,
+  departamento        VARCHAR(30) NULL,
+  municipio           VARCHAR(40) NULL,
+  zona                ENUM('urbana','rural') NULL,
+  agua_estancada      ENUM('si','no','nose') NULL,
+  origen              ENUM('real','demo') NOT NULL DEFAULT 'real',
   id_clase            TINYINT NOT NULL,
   id_version_reglas   INT NOT NULL,
   tiempo_respuesta_ms DECIMAL(8,2) NOT NULL,
+  INDEX idx_evaluacion_municipio (municipio),
+  INDEX idx_evaluacion_fecha (fecha_hora),
   FOREIGN KEY (id_clase)          REFERENCES clase_clasificacion(id_clase),
   FOREIGN KEY (id_version_reglas) REFERENCES version_reglas(id_version_reglas)
 ) ENGINE=InnoDB;

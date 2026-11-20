@@ -14,7 +14,7 @@ $tiempos = array_map('floatval', $pdo->query('SELECT tiempo_respuesta_ms FROM ev
 $p95 = $tiempos ? $tiempos[(int) ceil(0.95 * count($tiempos)) - 1] : null;
 $casos = (int) $pdo->query('SELECT COUNT(*) FROM caso_prueba')->fetchColumn();
 $ejec  = (int) $pdo->query('SELECT COUNT(*) FROM ejecucion_prueba')->fetchColumn();
-$ultimas = $pdo->query('SELECT e.fecha_hora, e.dias_fiebre, e.condicion_riesgo, c.nombre, e.tiempo_respuesta_ms FROM evaluacion e JOIN clase_clasificacion c ON c.id_clase = e.id_clase ORDER BY e.fecha_hora DESC LIMIT 15')->fetchAll();
+$ultimas = $pdo->query('SELECT e.fecha_hora, e.dias_fiebre, e.grupo_edad, e.municipio, e.condicion_riesgo, c.nombre, e.tiempo_respuesta_ms FROM evaluacion e JOIN clase_clasificacion c ON c.id_clase = e.id_clase ORDER BY e.fecha_hora DESC LIMIT 15')->fetchAll();
 
 View::cabecera('Panel', '../');
 ?>
@@ -30,14 +30,15 @@ View::cabecera('Panel', '../');
   </table>
   <h2>Exportar (CSV)</h2>
   <p>
-    <a class="boton" href="export.php?tipo=evaluaciones">Evaluaciones</a>
+    <a class="boton" href="export.php?tipo=evaluaciones">Evaluaciones (registro anónimo)</a>
+    <a class="boton" href="../panel.php">Panel público</a>
     <a class="boton" href="export.php?tipo=matriz">Matriz de casos y resultados</a>
   </p>
   <h2>Últimas evaluaciones</h2>
   <table>
-    <thead><tr><th scope="col">Fecha</th><th scope="col">Días</th><th scope="col">Riesgo</th><th scope="col">Clase</th><th scope="col">ms</th></tr></thead>
+    <thead><tr><th scope="col">Fecha</th><th scope="col">Días</th><th scope="col">Edad</th><th scope="col">Municipio</th><th scope="col">Riesgo</th><th scope="col">Clase</th><th scope="col">ms</th></tr></thead>
     <tbody><?php foreach ($ultimas as $r): ?>
-      <tr><td><?= View::e($r['fecha_hora']) ?></td><td><?= View::e($r['dias_fiebre']) ?></td><td><?= $r['condicion_riesgo'] ? 'Sí' : 'No' ?></td><td><?= View::e($r['nombre']) ?></td><td><?= View::e((string) $r['tiempo_respuesta_ms']) ?></td></tr>
+      <tr><td><?= View::e($r['fecha_hora']) ?></td><td><?= View::e($r['dias_fiebre']) ?></td><td><?= View::e((string) $r['grupo_edad']) ?></td><td><?= View::e((string) $r['municipio']) ?></td><td><?= $r['condicion_riesgo'] ? 'Sí' : 'No' ?></td><td><?= View::e($r['nombre']) ?></td><td><?= View::e((string) $r['tiempo_respuesta_ms']) ?></td></tr>
     <?php endforeach; ?></tbody>
   </table>
   <form method="post" action="logout.php">

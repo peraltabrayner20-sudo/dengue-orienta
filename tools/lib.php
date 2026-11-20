@@ -128,25 +128,40 @@ function extraerCsrf(string $html): ?string
 function evaluarPorHttp(string $base, array $campos): array
 {
     $ch = nuevoCliente();
-    $r  = http($base . '/index.php', null, $ch);
+    $r  = http($base . '/evaluar.php', null, $ch);
     $t  = extraerCsrf($r['cuerpo']);
     if ($t === null) {
         return ['clase' => null, 'ms' => 0.0, 'codigo' => $r['codigo'], 'error' => 'sin token CSRF en el aviso'];
     }
-    $r = http($base . '/index.php', ['csrf' => $t, 'accion' => 'aceptar', 'acepto' => '1'], $ch, true);
+    $r = http($base . '/evaluar.php', ['csrf' => $t, 'accion' => 'aceptar', 'acepto' => '1'], $ch, true);
     $t = extraerCsrf($r['cuerpo']);
     if ($t === null || !str_contains($r['cuerpo'], 'id="form-evaluacion"')) {
         return ['clase' => null, 'ms' => 0.0, 'codigo' => $r['codigo'], 'error' => 'formulario no disponible tras aceptar'];
     }
-    $r = http($base . '/index.php', ['csrf' => $t, 'accion' => 'evaluar'] + $campos, $ch, true);
+    $r = http($base . '/evaluar.php', ['csrf' => $t, 'accion' => 'evaluar'] + $campos, $ch, true);
     $clase = preg_match('/data-clase-id="(\d)"/', $r['cuerpo'], $m) === 1 ? (int) $m[1] : null;
     curl_close($ch);
     return ['clase' => $clase, 'ms' => $r['ms'], 'codigo' => $r['codigo'], 'error' => $r['error']];
 }
 
-function camposDesdeBits(string $bits, string $dias): array
+/**
+ * Arma los campos del formulario v2 para una combinación de 8 bits (A1..G3,R).
+ * R=1 se obtiene con una de cuatro condiciones de riesgo (según $variante) y R=0 con ninguna:
+ * así las pruebas de regresión también ejercitan la derivación de R a partir de las respuestas separadas.
+ */
+function camposDesdeBits(string $bits, string $dias, int $variante = 0): array
 {
-    $c = ['dias_fiebre' => $dias, 'riesgo' => $bits[7] === '1' ? 'si' : 'no'];
+    $c = ['dias_fiebre' => $dias, 'departamento' => 'Cesar', 'municipio' => 'Valledupar', 'zona' => 'urbana', 'agua' => 'no'];
+    if ($bits[7] === '1') {
+        switch ($variante % 4) {
+            case 0: $c += ['edad' => '3',  'embarazo' => 'na', 'cronica' => ['ninguna']]; break;     // menor de 5 años
+            case 1: $c += ['edad' => '70', 'embarazo' => 'na', 'cronica' => ['ninguna']]; break;     // 65 años o más
+            case 2: $c += ['edad' => '28', 'embarazo' => 'si', 'cronica' => ['ninguna']]; break;     // embarazo
+            default: $c += ['edad' => '40', 'embarazo' => 'no', 'cronica' => ['diabetes', 'rinon']]; // enfermedad crónica
+        }
+    } else {
+        $c += ['edad' => (string) (5 + $variante % 60), 'embarazo' => $variante % 2 ? 'no' : 'na', 'cronica' => ['ninguna']];
+    }
     foreach (Dengue\Entrada::SIGNOS as $i => $codigo) {
         $c[$codigo] = $bits[$i] === '1' ? 'si' : 'no';
     }
@@ -161,4 +176,20 @@ function opcion(array $argv, string $nombre, ?string $defecto = null): ?string
         }
     }
     return $defecto;
+}
+
+/**
+ * Las herramientas de prueba envían evaluaciones sintéticas por el formulario real. Para que no contaminen el
+ * panel de situación, al terminar se marcan como origen = 'demo' (las que se crearon desde $desde).
+ */
+function marcarPruebas(string $desde): int
+{
+    $st = Dengue\Db::pdo()->prepare("UPDATE evaluacion SET origen = 'demo' WHERE origen = 'real' AND fecha_hora >= ?");
+    $st->execute([$desde]);
+    return $st->rowCount();
+}
+
+function ahoraBd(): string
+{
+    return (string) Dengue\Db::pdo()->query('SELECT NOW()')->fetchColumn();
 }

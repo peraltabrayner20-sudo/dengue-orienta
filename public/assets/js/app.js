@@ -28,11 +28,64 @@
     if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   }
 
+  // ---- Campos condicionales ----
+  var edadEl = document.getElementById('edad');
+  var bloqueEmb = document.getElementById('bloque-embarazo');
+  var autoNa = false;
+  function edadValor() {
+    var t = edadEl ? edadEl.value.trim() : '';
+    return /^\d{1,3}$/.test(t) ? parseInt(t, 10) : null;
+  }
+  function actualizarEmbarazo() {
+    if (!bloqueEmb) { return; }
+    var e = edadValor();
+    var fuera = e !== null && (e < parseInt(bloqueEmb.getAttribute('data-rango-min'), 10) || e > parseInt(bloqueEmb.getAttribute('data-rango-max'), 10));
+    var na = document.getElementById('embarazo_na');
+    bloqueEmb.hidden = fuera;
+    if (fuera && na && !na.checked) { na.checked = true; autoNa = true; }
+    if (!fuera && autoNa && na) { na.checked = false; autoNa = false; }
+  }
+  if (edadEl) { edadEl.addEventListener('input', actualizarEmbarazo); edadEl.addEventListener('change', actualizarEmbarazo); }
+
+  var depEl = document.getElementById('departamento');
+  var bloqueMun = document.getElementById('bloque-municipio');
+  function actualizarMunicipio() {
+    if (!depEl || !bloqueMun) { return; }
+    bloqueMun.hidden = depEl.value !== bloqueMun.getAttribute('data-solo');
+    if (bloqueMun.hidden) { var m = document.getElementById('municipio'); if (m) { m.value = ''; } }
+  }
+  if (depEl) { depEl.addEventListener('change', actualizarMunicipio); }
+
+  // «Ninguna» es excluyente con las demás enfermedades crónicas.
+  form.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || t.name !== 'cronica[]') { return; }
+    var todas = form.querySelectorAll('input[name="cronica[]"]');
+    Array.prototype.forEach.call(todas, function (c) {
+      if (t.value === 'ninguna' && t.checked && c !== t) { c.checked = false; }
+      if (t.value !== 'ninguna' && t.checked && c.value === 'ninguna') { c.checked = false; }
+    });
+  });
+
   function sinResponder(paso) {
     var faltan = [];
     Array.prototype.forEach.call(paso.querySelectorAll('fieldset[data-grupo]'), function (fs) {
+      if (fs.closest('[hidden]')) { return; }
       var name = fs.getAttribute('data-grupo');
-      if (!form.querySelector('input[name="' + name + '"]:checked')) { faltan.push(fs); }
+      var tipo = fs.getAttribute('data-tipo') || 'radio';
+      var ok;
+      if (tipo === 'numero') {
+        var n = edadValor();
+        ok = n !== null && n <= 110;
+      } else if (tipo === 'lista') {
+        var sel = fs.querySelector('select');
+        ok = !!(sel && sel.value);
+      } else if (tipo === 'check') {
+        ok = !!fs.querySelector('input[type="checkbox"]:checked');
+      } else {
+        ok = !!form.querySelector('input[name="' + name + '"]:checked');
+      }
+      if (!ok) { faltan.push(fs); }
     });
     return faltan;
   }
@@ -47,7 +100,7 @@
       faltan.forEach(function (f) { f.classList.add('con-error'); });
       mensaje.textContent = 'Responda todas las preguntas de este paso para continuar.';
       mensaje.hidden = false;
-      var i = faltan[0].querySelector('input');
+      var i = faltan[0].querySelector('input, select');
       if (i) { i.focus(); }
       return;
     }
@@ -66,5 +119,7 @@
     }
   });
 
+  actualizarMunicipio();
+  actualizarEmbarazo();
   mostrar(actual);
 })();

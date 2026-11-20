@@ -5,6 +5,7 @@ namespace Dengue\Tests;
 
 use Dengue\{Db, RuleRepository};
 use Dengue\Tests\Support\Fixtures;
+use Dengue\Entrada;
 use PHPUnit\Framework\TestCase;
 
 /** Pruebas de integración con la base de datos (se omiten si no hay conexión). */
@@ -43,7 +44,8 @@ final class SeedConsistencyTest extends TestCase
     public function testRegistrarEvaluacionGuardaLosSieteSignosYLaVersion(): void   // RF-10
     {
         $clf = RuleRepository::cargar($this->pdo);
-        $datos = ['dias_fiebre' => '3-7', 'riesgo' => true, 'presentes' => Entrada_presentes()];
+        $datos = Entrada::validar(['dias_fiebre' => '3-7', 'edad' => '70', 'embarazo' => 'na', 'cronica' => ['diabetes'],
+            'departamento' => 'Cesar', 'municipio' => 'Valledupar', 'zona' => 'urbana', 'agua' => 'si', 'A2' => 'si', 'A1' => 'no', 'A3' => 'no', 'A4' => 'no', 'G1' => 'no', 'G2' => 'no', 'G3' => 'no'])['datos'];
         $res = $clf->clasificar($datos['presentes']);
         $id = \Dengue\Evaluacion::registrar($this->pdo, $datos, $res['id_clase'], $clf->versionId(), 1.23);
         try {
@@ -51,6 +53,10 @@ final class SeedConsistencyTest extends TestCase
             $n = $this->pdo->prepare('SELECT COUNT(*) FROM evaluacion_signo WHERE id_evaluacion = ?');
             $n->execute([$id]);
             $this->assertSame(7, (int) $n->fetchColumn());
+            $f = $this->pdo->prepare('SELECT grupo_edad, embarazo, condiciones_cronicas, condicion_riesgo, departamento, municipio, zona, agua_estancada, origen FROM evaluacion WHERE id_evaluacion = ?');
+            $f->execute([$id]);
+            $this->assertSame(['grupo_edad' => '65+', 'embarazo' => 'na', 'condiciones_cronicas' => 'diabetes', 'condicion_riesgo' => 1,
+                               'departamento' => 'Cesar', 'municipio' => 'Valledupar', 'zona' => 'urbana', 'agua_estancada' => 'si', 'origen' => 'real'], $f->fetch());
         } finally {
             // Limpieza: borra la evaluación de prueba (evaluacion_signo se borra en cascada).
             $this->pdo->prepare('DELETE FROM evaluacion WHERE id_evaluacion = ?')->execute([$id]);
@@ -58,7 +64,3 @@ final class SeedConsistencyTest extends TestCase
     }
 }
 
-function Entrada_presentes(): array
-{
-    return \Dengue\Entrada::desdeBits('01000000')['presentes'];
-}

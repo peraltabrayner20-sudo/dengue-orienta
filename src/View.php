@@ -28,6 +28,7 @@ final class View
 <header class="encabezado"><div class="contenedor">
   <p class="marca">Orientación temprana de casos febriles compatibles con dengue</p>
   <p class="sub">Valledupar, Cesar · Prototipo académico</p>
+  <nav class="menu" aria-label="Principal"><a href="{$p}index.php">Inicio</a><a href="{$p}evaluar.php">Evaluación</a><a href="{$p}panel.php">Panel de situación</a></nav>
 </div></header>
 <main id="contenido" class="contenedor">
 

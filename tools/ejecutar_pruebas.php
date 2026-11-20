@@ -19,6 +19,7 @@ if (!$casos) {
     exit(1);
 }
 
+$desde = ahoraBd();
 $lote = date('YmdHis');
 $ins = $pdo->prepare('INSERT INTO ejecucion_prueba (lote, tipo_ejecucion, id_caso, fecha_hora, clase_obtenida, tiempo_ms, resultado, detalle) VALUES (?, ?, ?, NOW(), ?, ?, ?, ?)');
 mt_srand(2026);   // los días de fiebre no alteran la clase: se asignan al azar con semilla fija
@@ -32,7 +33,7 @@ $ok = 0;
 foreach ($casos as $c) {
     $esp  = (int) $c['clase_esperada'];
     $dias = Dengue\Entrada::DIAS[mt_rand(0, 2)];
-    $r    = evaluarPorHttp($base, camposDesdeBits($c['combinacion_signos'], $dias));
+    $r    = evaluarPorHttp($base, camposDesdeBits($c['combinacion_signos'], $dias, mt_rand(0, 255)));
     $obt  = $r['clase'];
     $tiempos[] = $r['ms'];
 
@@ -57,6 +58,7 @@ foreach ($casos as $c) {
     }
 }
 
+marcarPruebas($desde);   // no contaminar el panel con evaluaciones de prueba
 $n = count($casos);
 [$lo, $hi] = wilson($ok, $n);
 $p95 = percentil($tiempos, 95);

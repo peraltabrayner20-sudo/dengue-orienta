@@ -58,16 +58,16 @@ $tk = extraerCsrf($p['cuerpo']);
 $m1 = camposDesdeBits('00000000', '1-2');
 $m1['edad'] = '150';
 $p = http($base . '/evaluar.php', ['csrf' => (string) $tk, 'accion' => 'evaluar'] + $m1, $ch5);
-chequeo('RF-13/CP-09', 'Edad fuera de rango (150) es rechazada (422)', $p['codigo'] === 422, 'HTTP ' . $p['codigo']);
+chequeo('RF-13/CP-10', 'Edad fuera de rango (150) es rechazada (422)', $p['codigo'] === 422, 'HTTP ' . $p['codigo']);
 $m2 = camposDesdeBits('00000000', '1-2');
 $m2['municipio'] = "Valledupar'; DROP TABLE evaluacion;--";
 $p = http($base . '/evaluar.php', ['csrf' => (string) $tk, 'accion' => 'evaluar'] + $m2, $ch5);
-chequeo('CP-09/A03', 'Municipio fuera del catálogo (con SQL) es rechazado (422)', $p['codigo'] === 422 && !stripos($p['cuerpo'], 'SQLSTATE'), 'HTTP ' . $p['codigo']);
+chequeo('CP-10/A03', 'Municipio fuera del catálogo (con SQL) es rechazado (422)', $p['codigo'] === 422 && !stripos($p['cuerpo'], 'SQLSTATE'), 'HTTP ' . $p['codigo']);
 $m3 = camposDesdeBits('00000000', '1-2');
 $m3['edad'] = '4';
 $m3['embarazo'] = 'si';
 $p = http($base . '/evaluar.php', ['csrf' => (string) $tk, 'accion' => 'evaluar'] + $m3, $ch5);
-chequeo('CP-09', 'Embarazo con una edad incompatible (4 años) es rechazado (422)', $p['codigo'] === 422, 'HTTP ' . $p['codigo']);
+chequeo('CP-10', 'Embarazo con una edad incompatible (4 años) es rechazado (422)', $p['codigo'] === 422, 'HTTP ' . $p['codigo']);
 
 // --- Panel público ---
 $pn = http($base . '/panel.php?demo=1', null, nuevoCliente());

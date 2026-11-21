@@ -13,6 +13,7 @@ session_set_cookie_params([
     'samesite' => 'Lax',
 ]);
 session_name('DENGUESESS');
+date_default_timezone_set("America/Bogota");
 session_start();
 
 // Cabeceras de seguridad (OWASP A05).

@@ -27,6 +27,7 @@ $icono = [1 => '●', 2 => '▲', 3 => '■'][$id] ?? '●';
 View::cabecera('Resultado');
 ?>
 <section class="tarjeta" data-clase-id="<?= $id ?>">
+  <p class="solo-imprimir">Orientación generada el <?= View::e(date('d/m/Y H:i')) ?> con la herramienta de orientación temprana de casos febriles compatibles con dengue (Valledupar, Cesar). Prototipo académico; no contiene datos de identificación.</p>
   <?php if ($id === 3): ?>
     <div class="urgencia" role="alert"><strong>URGENCIA INMEDIATA:</strong> <?= View::e($res['recomendacion']) ?></div>   <!-- RF-07 -->
   <?php endif; ?>
@@ -104,10 +105,14 @@ View::cabecera('Resultado');
 
   <p><a href="panel.php">Ver el panel de situación</a></p>
 
-  <form method="post" action="reiniciar.php">     <!-- RF-11 -->
-    <input type="hidden" name="csrf" value="<?= View::e(Csrf::token()) ?>">
-    <button class="boton" type="submit">Nueva evaluación</button>
-  </form>
+  <div class="acciones-resultado">
+    <button class="boton sec" type="button" id="imprimir">Imprimir o guardar en PDF</button>
+    <form method="post" action="reiniciar.php">     <!-- RF-11 -->
+      <input type="hidden" name="csrf" value="<?= View::e(Csrf::token()) ?>">
+      <button class="boton" type="submit">Nueva evaluación</button>
+    </form>
+  </div>
+  <p class="pequeno sin-imprimir">Puede llevar esta hoja al centro de salud. No incluye su nombre ni otros datos de identificación.</p>
 </section>
 <?php
 View::pie();

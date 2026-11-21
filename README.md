@@ -1,6 +1,5 @@
 # Orientación temprana de casos febriles compatibles con dengue (Valledupar)
 
-**Probar la demostración en línea:** https://peraltabrayner20-sudo.github.io/dengue-orienta-demo/
 Prototipo web del proyecto de grado (Ingeniería de Sistemas, UNAD). Recibe respuestas a preguntas
 cerradas sobre síntomas, aplica reglas parametrizadas derivadas del protocolo del INS (2024) y entrega una
 clasificación (sin signos de alarma / con signos de alarma / dengue grave), las señales que la activaron y una
@@ -68,3 +67,9 @@ Pruebas unitarias: `composer install` y luego `vendor\bin\phpunit` (Windows: `C:
 ## Fuentes normativas
 Reglas derivadas del protocolo de vigilancia en salud pública del dengue del INS (versión 7, 2024) y de las recomendaciones
 de la OPS (2022). Las recomendaciones del prototipo son informativas; no incluyen dosis de medicamentos.
+
+## Acerca de e impresión del resultado
+
+- `public/acerca.php`: fuente de las reglas, versión en uso, datos que se guardan y límites (RF-20).
+- En el resultado, el botón «Imprimir o guardar en PDF» abre la impresión del navegador; en papel se ocultan menús y botones y se muestra la fecha (RF-21).
+- Para auditar con Lighthouse: Chrome → F12 → pestaña Lighthouse → Analyze page load (con el servidor en marcha).

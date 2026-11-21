@@ -21,6 +21,8 @@ final class View
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{$t} · Orientación temprana de dengue</title>
+<meta name="description" content="Prototipo académico que orienta sobre cuándo consultar por fiebre compatible con dengue en Valledupar, Cesar, según el protocolo del INS. No diagnostica.">
+<link rel="icon" type="image/svg+xml" href="{$p}assets/favicon.svg">
 <link rel="stylesheet" href="{$p}assets/css/styles.css">
 </head>
 <body class="{$claseBody}">
@@ -28,7 +30,7 @@ final class View
 <header class="encabezado"><div class="contenedor">
   <p class="marca">Orientación temprana de casos febriles compatibles con dengue</p>
   <p class="sub">Valledupar, Cesar · Prototipo académico</p>
-  <nav class="menu" aria-label="Principal"><a href="{$p}index.php">Inicio</a><a href="{$p}evaluar.php">Evaluación</a><a href="{$p}panel.php">Panel de situación</a></nav>
+  <nav class="menu" aria-label="Principal"><a href="{$p}index.php">Inicio</a><a href="{$p}evaluar.php">Evaluación</a><a href="{$p}panel.php">Panel de situación</a><a href="{$p}acerca.php">Acerca de</a></nav>
 </div></header>
 <main id="contenido" class="contenedor">
 
@@ -44,7 +46,7 @@ HTML;
 <footer class="pie"><div class="contenedor">
   <p><strong>Esta herramienta orienta; no diagnostica ni sustituye la valoración médica.</strong>
   Si la persona empeora o tiene dudas, consulte a un profesional de la salud. En una emergencia llame al 123.</p>
-  <p class="pequeno">Proyecto de grado · Ingeniería de Sistemas · UNAD. Prototipo en validación.</p>
+  <p class="pequeno">Proyecto de grado · Ingeniería de Sistemas · UNAD. Prototipo en validación. <a href="{$p}acerca.php">Acerca de esta herramienta</a></p>
 </div></footer>
 {$js}
 </body>

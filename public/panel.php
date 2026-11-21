@@ -31,7 +31,7 @@ function grafico(string $titulo, array $datos, string $leyendaExtra = ''): void
 {
     global $nombreClase;
     $filas = $datos['filas'];
-    echo '<h3>' . View::e($titulo) . '</h3>';
+    echo '<h2>' . View::e($titulo) . '</h2>';
     if (!$filas) {
         echo '<p class="ayuda">Todavía no hay suficientes evaluaciones para mostrar este gráfico (mínimo ' . Panel::K . ' por categoría).</p>';
         return;
@@ -117,7 +117,7 @@ $q = $demo ? '&demo=1' : '';
 
     $sem = $panel->semanas();
     if ($sem) {
-        echo '<h3>Evaluaciones por semana (últimas 8 semanas)</h3><ul class="barras" role="list">';
+        echo '<h2>Evaluaciones por semana (últimas 8 semanas)</h2><ul class="barras" role="list">';
         $mx = max(1, max(array_map(static fn($s) => (int) ($s['n'] ?? 0), $sem)));
         foreach ($sem as $s) {
             $w = ($s['n'] ?? 0) / $mx * 100;

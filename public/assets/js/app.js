@@ -123,3 +123,9 @@
   actualizarEmbarazo();
   mostrar(actual);
 })();
+
+// Imprimir o guardar el resultado en PDF (sin datos personales).
+(function () {
+  var b = document.getElementById('imprimir');
+  if (b) { b.addEventListener('click', function () { window.print(); }); }
+})();

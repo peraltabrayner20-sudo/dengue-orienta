@@ -14,13 +14,15 @@
 | RF-10 | Registro anonimizado con versión de reglas y tiempo | `Evaluacion::registrar` | `SeedConsistencyTest` |
 | RF-11 | Reiniciar la evaluación y borrar la sesión | `public/reiniciar.php` | Prueba en navegador |
 | RF-12 | Administrador autenticado exporta CSV | `public/admin/*` | `verificar_seguridad.php` |
-| RF-13 | Pedir la edad en años (0 a 110) y guardar solo el grupo de edad | `Entrada::validar`, `Entrada::grupoEdad`, paso 1 | `EntradaTest::testEdadInvalidaSeRechaza`, `testSoloSeGuardaElGrupoDeEdad` · CP-09 |
+| RF-13 | Pedir la edad en años (0 a 110) y guardar solo el grupo de edad | `Entrada::validar`, `Entrada::grupoEdad`, paso 1 | `EntradaTest::testEdadInvalidaSeRechaza`, `testSoloSeGuardaElGrupoDeEdad` · CP-10 |
 | RF-14 | Embarazo y enfermedades crónicas por separado; R se deriva de edad, embarazo y enfermedades | `Entrada::riesgo`, paso 2 | `EntradaTest::testRiesgoSeDerivaDeLasRespuestasSeparadas` (9 casos), `testEmbarazoIncoherenteConLaEdadSeRechaza` |
-| RF-15 | Ubicación (departamento y municipio del Cesar) y entorno (zona, agua estancada) con lista cerrada | `Ubicaciones`, paso 3 | `EntradaTest::testUbicacionSoloDeCatalogo`, `testEntornoSoloDeListaBlanca` · CP-09 |
+| RF-15 | Ubicación (departamento y municipio del Cesar) y entorno (zona, agua estancada) con lista cerrada | `Ubicaciones`, paso 3 | `EntradaTest::testUbicacionSoloDeCatalogo`, `testEntornoSoloDeListaBlanca` · CP-10 |
 | RF-16 | Panel de situación agregado con umbral de privacidad (K = 5) | `Panel`, `public/panel.php` | `PanelTest` · `verificar_seguridad.php` |
 | RF-17 | Exportar los conteos agregados del panel (CSV) | `public/panel.php?csv=1` | `verificar_seguridad.php` |
 | RF-18 | Paso a paso de qué hacer según el resultado | `public/resultado.php` | Prueba en navegador (las tres clases) |
 | RF-19 | Pantalla de inicio con explicación y accesos | `public/index.php` | Prueba en navegador |
+| RF-20 | Página «Acerca de» con fuente de las reglas, versión en uso, datos que se guardan y límites | `public/acerca.php`, enlace en `View` | Revisión en navegador · Lighthouse |
+| RF-21 | Imprimir o guardar en PDF el resultado, sin datos de identificación | `public/resultado.php` (`#imprimir`), CSS `@media print`, `app.js` | Revisión en navegador (vista de impresión) |
 | RNF-01 | Idoneidad funcional: exactitud ≥ 90 %, subclasificación 0 % | `Classifier` | `ejecutar_pruebas.php` |
 | RNF-02 | Percentil 95 del tiempo ≤ 3 s | — | `rendimiento.php` (CP-09) |
 | RNF-03 | Usabilidad: SUS ≥ 68, éxito en tareas ≥ 90 % | Asistente por pasos | `sus.php` + hoja de observación |
@@ -29,7 +31,7 @@
 | RNF-06 | Sin datos de identificación personal (ni nombre ni dirección; edad y municipio solo agrupados) | Esquema de `evaluacion`, `Panel::aplicarUmbral` | `SeedConsistencyTest`, `PanelTest` |
 | RNF-07 | Reglas en tablas, no en el código | Tabla `regla` | `ClassifierTest::testCambiarUnaReglaNoRequiereCambiarElCodigo` |
 | RNF-08 | Explicabilidad: señales que activaron el resultado | `resultado.php` | `ClassifierTest` |
-| RNF-09 | Accesibilidad básica (etiquetas, contraste, lenguaje claro) | `fieldset/legend`, CSS | **Pendiente**: revisión con una herramienta (p. ej. Lighthouse) |
+| RNF-09 | Accesibilidad básica (etiquetas, contraste, lenguaje claro) | `fieldset/legend`, CSS | Lighthouse 12.2.1: accesibilidad 100 en inicio, evaluación, resultado, panel y Acerca de (repetir la captura en Chrome del equipo) |
 
 TLS (RNF-05): el prototipo funciona sobre HTTP en el entorno local; la cookie de sesión se marca `Secure`
 y se envía HSTS automáticamente cuando se sirve por HTTPS. Para activarlo en XAMPP, habilite el SSL de Apache.

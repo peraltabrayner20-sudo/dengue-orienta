@@ -1,5 +1,7 @@
 # Orientación temprana de casos febriles compatibles con dengue (Valledupar)
 
+Enlace de Demo: https://peraltabrayner20-sudo.github.io/dengue-orienta-demo/
+
 Prototipo web del proyecto de grado (Ingeniería de Sistemas, UNAD). Recibe respuestas a preguntas
 cerradas sobre síntomas, aplica reglas parametrizadas derivadas del protocolo del INS (2024) y entrega una
 clasificación (sin signos de alarma / con signos de alarma / dengue grave), las señales que la activaron y una
